@@ -1,0 +1,347 @@
+:root{color-scheme:light dark}body{margin:0;background:light-dark(#fafafa,#141414)}body #vnote{min-height:100vh;border:0;border-radius:0}#vnote main{width:100%;max-width:1240px;margin:0 auto}button,input[type=checkbox]{cursor:pointer}@media(min-width:1200px){body #vnote{grid-template-columns:224px minmax(0,1fr);font-size:15px;--row-height:55px}body #vnote aside{padding:32px 20px}body #vnote main{padding-top:32px}body #vnote .hero{padding:34px}body #vnote .cols{gap:38px}}
+
+#vnote{display:grid;grid-template-columns:184px minmax(0,1fr);background:var(--paper);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:690px;overflow-wrap:anywhere}
+#vnote *{box-sizing:border-box}
+#vnote :is(button,input,select,textarea){font:inherit;color:inherit;background:transparent;border:0;border-radius:8px;padding:7px 10px;min-width:0}
+#vnote button{display:inline-flex;align-items:center;gap:9px;text-align:left;justify-content:center}
+#vnote button:hover{background:var(--soft);color:var(--pine)}
+#vnote :is(input,select,textarea){background:var(--paper);border:1px solid var(--line);width:100%}
+#vnote textarea{resize:vertical;line-height:1.85}
+#vnote .solid{background:var(--pine);color:var(--paper);padding:8px 15px}
+#vnote .solid:hover{filter:brightness(1.12)}
+#vnote aside{background:var(--side);padding:22px 12px;display:flex;flex-direction:column;gap:5px;border-right:1px solid var(--line)}
+#vnote aside button{justify-content:flex-start;padding:10px 13px;gap:12px}
+#vnote .active{background:var(--soft);font-weight:600;color:var(--pine)}
+#vnote .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:650;letter-spacing:2px;margin:0 10px 28px}
+#vnote .caption{color:var(--dim);font-size:12px;margin:24px 14px 6px}
+#vnote .dot{height:9px;width:9px;border-radius:50%;margin:0 4px;background:currentColor;flex:none}
+#vnote main{padding:22px clamp(18px,2.7vw,42px) 34px;min-width:0}
+#vnote .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#vnote .end{margin-left:auto}
+#vnote .ico{width:18px;height:18px;flex:none}
+#vnote :is(h1,h2,p){margin:0;color:inherit}
+#vnote h2{font-size:17px;font-weight:600;line-height:1.5}
+#vnote h1{font-size:28px;line-height:1.5;font-weight:650}
+#vnote .hero{position:relative;isolation:isolate;background:var(--side);border-radius:14px;overflow:hidden;margin:19px 0 26px;padding:22px 24px}
+#vnote .scene{position:absolute;right:0;bottom:0;height:100%;width:66%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 40%)}
+/* 日期、星期和剩余数使用内容色，保留右侧单色波纹。 */
+#vnote .hero h1{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--work)}
+#vnote .hero h1 small{padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600;color:var(--study);background:color-mix(in srgb,currentColor 11%,var(--paper))}
+#vnote .hero p{margin-top:6px;color:var(--ink)}
+#vnote .hero .remaining{color:var(--attention);font-size:17px;font-variant-numeric:tabular-nums}
+#vnote .hero .complete{color:var(--life);font-weight:600}
+#vnote .cols{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:24px;align-items:start}
+#vnote .head{min-height:36px;margin-bottom:9px}
+#vnote .muted,#vnote small{font-size:12px;color:var(--dim)}
+#vnote .item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:var(--row-height,48px)}
+#vnote .item button,#vnote .note{justify-content:flex-start;flex:1;padding:9px 3px}
+#vnote input[type=checkbox]{width:17px;height:17px;flex:none;margin:0 2px;accent-color:var(--pine)}
+#vnote .tag{font-size:12px;border-radius:5px;padding:2px 7px;white-space:nowrap;background:color-mix(in srgb,currentColor 9%,var(--paper))}
+#vnote .done{color:var(--dim);text-decoration:line-through}
+#vnote .link{color:var(--pine);font-size:13px;padding:6px}
+#vnote .yt{border:1px solid var(--line);padding:14px 18px 16px;border-radius:14px;background:var(--side)}
+#vnote .yt b{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;color:var(--pine);background:var(--soft);font:600 14px/1 Arial}
+#vnote .yt b.y{background:var(--sky);color:var(--gold)}
+#vnote .lines{white-space:pre-wrap;line-height:1.85;margin:5px 0 15px 32px;font-size:13px}
+#vnote .notes{margin-top:26px}
+#vnote .note-row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+#vnote .note{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;border-radius:0;padding:13px 2px}
+#vnote .body{display:block;white-space:pre-wrap;color:var(--dim);font-size:13px;margin-top:3px}
+#vnote form{display:grid;gap:15px;max-width:740px;margin:22px auto}
+#vnote label{display:grid;gap:6px}
+#vnote .date{width:145px;font-size:13px;padding:5px}
+#vnote .warn{color:var(--ink);font-weight:600}
+#vnote .nav{padding:6px}
+@media(max-width:900px){#vnote{grid-template-columns:148px minmax(0,1fr)}#vnote aside{padding:19px 7px}#vnote .cols{gap:16px;grid-template-columns:1.1fr 1fr}#vnote .yt{padding:12px}}
+@media(max-width:790px){#vnote{display:block}#vnote aside{flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px}#vnote aside button{padding:7px;gap:5px}#vnote .brand{margin:0 8px}#vnote aside :is(.caption,.foot,.dot){display:none}}
+@media(max-width:620px){#vnote .cols{display:block}#vnote .yt{margin-top:20px}#vnote .hero{padding:15px}#vnote .scene{opacity:.45;width:48%}#vnote main{padding:14px}#vnote .brand{width:100%}#vnote h1{font-size:23px}#vnote .note{grid-template-columns:auto 1fr}#vnote .note>span:last-child{grid-column:1/-1}}
+
+/* 内容独立配色，避免影响导航、账号、按钮和品牌。 */
+#vnote{
+  --work:light-dark(#2458bd,#9cbfff);
+  --study:light-dark(#7241bd,#c9abff);
+  --life:light-dark(#08745d,#70dcc0);
+  --urgent:light-dark(#bc3042,#ff99a8);
+  --attention:light-dark(#985309,#ffc277);
+}
+#vnote [hidden]{display:none!important}
+#vnote .carry{display:block;color:var(--attention);margin-top:3px}
+#vnote .item button,#vnote .note>span:last-child,#vnote .writer{min-width:0}
+#vnote .item .body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vnote .accounts{max-width:720px;margin:20px auto}
+#vnote .accounts p{color:var(--dim);margin:10px 0 22px}
+#vnote .account{padding:14px 0;border-bottom:1px solid var(--line)}
+#vnote .accounts form{background:var(--side);margin:24px 0}
+#vnote form:has(.writer){max-width:990px;grid-template-columns:minmax(0,1fr)}
+#vnote .writer{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#vnote .writer:focus-within{border-color:var(--pine)}
+#vnote .tools{background:var(--side);border-bottom:1px solid var(--line);padding:7px;display:flex;flex-wrap:wrap;gap:2px}
+#vnote .tools button{padding:5px 9px;font-size:13px}
+#vnote [data-format=strong]{font-weight:700}
+#vnote [data-format=em]{font-style:italic}
+#vnote [data-format=u]{text-decoration:underline}
+#vnote [data-format=s]{text-decoration:line-through}
+#vnote .rich{padding:20px;min-height:280px;max-height:56vh;overflow:auto;font-size:15px;line-height:1.9;white-space:pre-wrap;outline-offset:-2px}
+#vnote .rich:empty:before{content:'写下今天的想法，或插入一段代码…';color:var(--dim);pointer-events:none}
+#vnote .hint{padding:10px 16px;background:var(--side)}
+#vnote :is(.rich,.formatted) :is(h2,h3,ul,ol){margin:10px 0}
+#vnote :is(.rich,.formatted) blockquote{border-left:3px solid var(--pine);background:var(--soft);margin:10px 0;padding:10px 14px}
+#vnote :is(.rich,.formatted) pre{font:14px/1.7 Consolas,monospace;color:#ededed;background:#202020;padding:16px;border-radius:9px;white-space:pre-wrap;tab-size:4}
+#vnote :is(.rich,.formatted) img{display:block;max-width:100%;height:auto;max-height:420px;object-fit:contain;margin:12px 0}
+#vnote :is(.rich,.formatted) table{table-layout:fixed;width:100%;border-collapse:collapse;margin:12px 0}
+#vnote :is(.rich,.formatted) :is(td,th){border:1px solid var(--line);padding:7px 10px;word-break:break-word}
+#vnote :is(.rich,.formatted) tr:first-child{background:var(--soft);font-weight:600}
+#vnote .formatted{max-height:200px;overflow:auto;line-height:1.8}
+body{background:light-dark(#fafafa,#141414)}
+body #vnote{--paper:light-dark(#fff,#191919);--side:light-dark(#fafafa,#111);--ink:light-dark(#1c1c1c,#ededed);--dim:light-dark(#676767,#aaa);--line:light-dark(#e6e6e6,#333);--pine:light-dark(#171717,#f4f4f4);--soft:light-dark(#ededed,#303030);--blue:light-dark(#505050,#ccc);--sky:var(--soft);--gold:var(--dim);background:var(--paper);font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+#vnote aside{background:var(--side)}
+#vnote .brand{font:700 22px "Segoe UI",sans-serif;letter-spacing:-.7px;gap:8px}
+#vnote .brand small{font:500 13px "Microsoft YaHei";letter-spacing:1px}
+#vnote .brand img{width:35px}
+#vnote .solid{box-shadow:0 3px 8px #00000012}
+#vnote .hero{background:linear-gradient(100deg,color-mix(in srgb,var(--work) 6%,var(--paper)),var(--side) 58%);border:1px solid var(--line)}
+#vnote .scene{opacity:.44}
+#vnote .yt,#vnote .cols>section:first-child,#vnote .notes,#vnote .detail,#vnote form,#vnote main>section{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:14px}
+#vnote .head>.ico{width:20px;height:20px;stroke-width:1.9}
+#vnote .tasks .head>.ico,#vnote .completion{color:var(--work)}
+#vnote .notes .head>.ico{color:var(--study)}
+#vnote .yt .head>.ico{color:light-dark(#cd710c,#ffbe64)}
+#vnote .yt b{color:var(--work)}
+#vnote .yt b.y{color:var(--life)}
+#vnote .priority{font-weight:600;font-size:12px;white-space:nowrap;padding:2px 7px;border-radius:5px}
+#vnote .p2{color:var(--urgent)}
+#vnote .p1{color:var(--attention)}
+#vnote .p0{color:var(--life)}
+#vnote .completion{padding:1px 8px;border-radius:10px;font-weight:600;font-variant-numeric:tabular-nums}
+/* 用同一文字颜色生成浅底，切换系统主题时自动调整对比度。 */
+#vnote :is(.priority,.completion,.item .tag,.note .tag,.yt b,.yt b.y,.state){
+  background:color-mix(in srgb,currentColor 11%,var(--paper));
+}
+#vnote .item input[type=checkbox]:checked{accent-color:var(--life)}
+#vnote .dot{background:color-mix(in srgb,currentColor 85%,var(--paper))}
+#vnote .outline{border:1px solid var(--line);background:var(--paper)}
+#vnote .title{margin:6px 0 24px}
+#vnote .filters{margin-bottom:22px;gap:4px}
+#vnote .filters button{padding:7px 14px}
+#vnote .filters select{width:auto;max-width:100%}
+#vnote .workspace{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,1fr);gap:22px;align-items:start}
+#vnote .versions button{display:grid;width:100%;justify-content:stretch;background:var(--paper);border:1px solid var(--line);padding:16px;margin-bottom:12px;gap:5px;border-radius:12px}
+/* 发版页独立调色，项目和模块同名同色，状态沿用橙色和青绿色。 */
+#vnote .workspace .tone-0{--tone:var(--life)}
+#vnote .workspace .tone-1{--tone:var(--study)}
+#vnote .workspace .tone-2{--tone:light-dark(#026b88,#75d6f1)}
+#vnote .workspace .tone-3{--tone:light-dark(#ab366c,#ff9fc7)}
+#vnote .workspace .tone-4{--tone:var(--work)}
+#vnote .versions button:hover{border-color:color-mix(in srgb,var(--tone) 48%,var(--line))}
+#vnote .versions button.picked{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 5%,var(--paper));box-shadow:inset 3px 0 var(--tone)}
+#vnote .versions strong{font-size:16px;color:var(--tone)}
+#vnote .version,#vnote code{font:13px/1.65 Consolas,monospace;color:var(--dim)}
+#vnote .detail{padding:clamp(18px,2.1vw,34px)}
+#vnote .detail h1{font-size:23px;color:var(--tone)}
+#vnote .detail .version{margin-top:6px;font-size:15px}
+#vnote .led{height:8px;width:8px;border-radius:50%;background:currentColor}
+#vnote .state{font-size:12px;padding:3px 9px;border-radius:6px}
+#vnote .led,#vnote .state{color:var(--attention)}
+#vnote .led.released,#vnote .state.released{color:var(--life)}
+#vnote .sub{margin:30px 0 14px}
+#vnote .grid,#vnote form.change{display:grid;grid-template-columns:23% minmax(0,1fr) 88px 104px;align-items:center;gap:12px;overflow-wrap:anywhere}
+#vnote .grid{padding:17px 14px;border-bottom:1px solid var(--line);white-space:pre-wrap}
+#vnote .tablehead span:nth-child(3){text-align:center}
+#vnote select.publish{--ink:var(--attention);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--paper));border-color:transparent;padding:5px 7px;font-size:13px;cursor:pointer}
+#vnote select.publish:has(option[value=done]:checked){--ink:var(--life)}
+#vnote select.publish option{background:var(--paper);color:CanvasText}
+#vnote select.publish:disabled{opacity:.65;cursor:default}
+#vnote code{color:var(--pine);background:var(--soft);border-radius:5px;padding:3px 6px;box-decoration-break:clone}
+#vnote .module-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+#vnote .module-tags code{max-width:100%;overflow-wrap:anywhere;color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,var(--paper));padding:2px 8px;font-weight:600}
+#vnote .tablehead{background:var(--side);color:var(--dim);font-size:13px;padding:10px 14px;border-radius:7px 7px 0 0}
+#vnote dl{display:grid;grid-template-columns:85px 1fr;gap:14px;margin:26px 0}
+#vnote dt{color:var(--dim)}
+#vnote dd{margin:0;white-space:pre-wrap}
+#vnote .bottom{border-top:1px solid var(--line);padding-top:20px}
+#vnote .log{margin:22px 0 6px;background:var(--side);padding:18px}
+#vnote .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#vnote form.change{margin:0;max-width:none;padding:12px 14px;background:var(--side);border:0;border-bottom:1px solid var(--line);border-radius:0}
+#vnote .change-actions{display:flex;gap:4px;justify-content:center;flex-wrap:nowrap}
+#vnote .change-actions button{padding:0;flex:0 0 32px;height:32px;border-radius:7px}
+#vnote .change-actions button:not(.solid){color:var(--dim)}
+#vnote button.delete-entry{flex:0 0 32px;height:32px;padding:0;justify-content:center;color:var(--dim);border-radius:7px}
+#vnote button.delete-entry:is(:hover,:focus-visible){color:light-dark(#ae2929,#ff9797);background:light-dark(#fceaea,#49282b)}
+#vnote .change [role=alert]{grid-column:1/-1;text-align:right;color:light-dark(#ae2929,#ff9797)}
+#vnote .change [role=alert]:empty{display:none}
+#vnote .change input,#vnote .change textarea{min-width:0;width:100%}
+#vnote .grid>:last-child{justify-self:center}
+#vnote .no-changes{color:var(--dim);text-align:center;padding:22px 0;font-size:14px}
+#vnote .empty{padding:60px 0;text-align:center;color:var(--dim)}
+@media(max-width:1000px){#vnote .workspace{display:block}#vnote .versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}#vnote .cols{grid-template-columns:1fr}#vnote .brand{margin-inline:0}}
+@media(max-width:600px){#vnote .grid,#vnote form.change,#vnote .pair{grid-template-columns:1fr}#vnote .tablehead,#vnote .hero img{display:none}#vnote .filters button{padding:6px}#vnote .change{padding-bottom:10px;border-bottom:1px solid var(--line)}#vnote .change button{justify-self:end}}
+#vnote mark{color:var(--ink);background:light-dark(#fff0ad,#66521f)}
+#vnote .portrait{width:var(--size);height:var(--size);flex:none;border-radius:50%;background:var(--shade);color:white;display:inline-grid;place-items:center;overflow:hidden;font:500 calc(var(--size)*.45) "Segoe UI",sans-serif;box-shadow:0 0 0 1px var(--line)}
+#vnote .portrait img{display:block;width:100%;height:100%;object-fit:cover}
+#vnote .user{max-width:100%;padding:9px;font-weight:500}
+#vnote .user span:last-child{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#vnote aside{min-width:0}
+#vnote .identity{padding:24px 0}
+#vnote .actions{padding:15px 0;border-block:1px solid var(--line);margin-bottom:20px}
+#vnote .actions a{color:var(--ink)}
+/* 登录页的上下留白计入视口高度，内容确实超高时仍可滚动。 */
+body #vnote.auth{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:radial-gradient(circle,var(--line) .7px,transparent .9px) 0 0/22px 22px,var(--side);padding:20px}
+#vnote .gate{width:min(410px,100%);box-shadow:0 12px 42px #00000009;border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:34px;text-align:center}
+#vnote .gate form{border:0;text-align:left;padding:0;gap:17px;margin:30px 0 14px}
+#vnote .gate input{padding:11px 13px}
+#vnote .gate .solid{padding:12px}
+#vnote button.solid:hover{background:var(--pine);color:var(--paper);opacity:.88}
+@media(max-height:760px){#vnote .gate{padding:20px 28px}#vnote .gate form{margin:15px 0 7px;gap:12px}}
+@media(max-height:700px){
+  body #vnote.auth{padding-block:10px}
+  #vnote .gate>img,#vnote .gate>h1{display:inline-block;vertical-align:middle}
+  #vnote .gate>img{width:36px;margin-right:10px}
+  #vnote .gate>h1{font-size:23px}
+  #vnote .gate form{gap:9px;margin:12px 0 4px}
+  #vnote .gate input,#vnote .gate .solid{padding-block:8px}
+}
+#vnote .gate .otp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#vnote .gate [role=status]:empty{display:none}
+#vnote .offline{font-size:13px;color:var(--dim)}
+#vnote button:disabled{opacity:.6;cursor:default}
+#vnote :focus-visible{outline:2px solid var(--dim);outline-offset:2px}
+#vnote .recovery{display:grid;gap:5px}
+#vnote .utilities{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding-top:16px;border-top:1px solid var(--line)}
+#vnote .utilities button{font-size:12px;padding:7px;justify-content:center;color:var(--dim)}
+#vnote .utilities button:hover,#vnote .search-entry:hover{color:var(--ink);background:var(--line)}
+#vnote .search-entry{border:1px solid var(--line);font-size:13px;padding:8px 10px;margin:0 0 8px;gap:6px}
+#vnote .foot{margin-top:12px;overflow-wrap:anywhere}
+#vnote .pick-file{display:inline-flex;color:var(--work);cursor:pointer;padding:8px 16px;font-size:13px}
+#vnote .file-list .row{margin:4px 12px;background:var(--side);border-radius:7px;overflow-wrap:anywhere}
+.vn-tools{font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;box-sizing:border-box;width:min(640px,92vw);padding:24px 28px;border:1px solid light-dark(#ddd,#444);border-radius:18px;color:light-dark(#181818,#eee);background:light-dark(white,#191919);box-shadow:0 24px 100px #0002}
+.vn-tools::backdrop{background:#10141e50;backdrop-filter:blur(3px)}
+.vn-tools header,.vn-tools .tool-row,.vn-tools .tool-bar{display:flex;align-items:center;gap:10px}
+.vn-tools h2{font-size:20px;margin:0 auto 0 0}
+.vn-tools header{margin-bottom:20px}
+.vn-tools button,.vn-tools input,.vn-tools select{font:inherit;color:inherit;border-radius:8px;border:1px solid light-dark(#ddd,#454545);background:transparent;padding:7px 12px}
+.vn-tools button:hover{background:light-dark(#eee,#353535)}
+.vn-tools button.primary{color:light-dark(white,black);background:light-dark(#161616,#eee)}
+.vn-tools.vn-leave{width:min(404px,92vw);padding:24px;border-radius:16px}
+.vn-leave h2{font-size:18px}
+.vn-leave #leave-description{margin-top:8px;font-size:14px}
+.vn-leave footer{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.vn-leave button{cursor:pointer;padding:7px 14px}
+.vn-leave button[value=discard]:hover{color:light-dark(#a72a2a,#ffaaaa);background:light-dark(#fff2f2,#432626)}
+.vn-leave button:focus-visible{outline:2px solid light-dark(#777,#bbb);outline-offset:3px}
+.vn-leave #leave-description{white-space:pre-wrap;overflow-wrap:anywhere;max-height:40vh;overflow:auto}
+.vn-delete button.danger{color:white;background:#bb3030;border-color:transparent}
+.vn-delete button.danger:hover{background:#9e2424}
+.vn-tools input[type=search]{width:100%;padding:10px 14px;box-sizing:border-box;margin-bottom:5px}
+.vn-tools input[type=checkbox]{width:18px;height:18px;accent-color:light-dark(#151515,#eee)}
+.vn-tools .tool-row{padding:14px 2px;border-bottom:1px solid light-dark(#eee,#303030)}
+.vn-tools .tool-row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.vn-tools small,.vn-tools p{display:block;font-size:13px;color:light-dark(#64686d,#adadb2);margin:4px 0 0}
+.vn-tools .tool-list{overflow:auto;max-height:50vh}
+.vn-tools .tool-bar{margin:16px 0}
+.vn-tools [role=status]:not(:empty){margin-top:14px}
+#vnote ::selection{background:var(--ink);color:var(--paper)}
+@media(min-width:791px){#vnote aside{position:sticky;top:0;max-height:100vh;overflow:auto}body #vnote{overflow:clip}}
+
+
+/* Tiptap 工具分组、上下文操作与专注编辑 */
+#vnote .writer [hidden]{display:none}
+#vnote .writer :is(.tools,.contextBar,.writerFoot,.tools>span,.pop){display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+#vnote .writer .tools{padding:8px 10px;row-gap:6px}
+#vnote .writer .tools>span{border-left:1px solid var(--line);padding-left:6px;margin-left:3px}
+#vnote .writer :is([data-format],select,.tools label){display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:28px;height:30px;border:0;border-radius:6px;padding:3px 6px;font-size:13px;background:transparent;cursor:pointer;white-space:nowrap}
+#vnote .writer :is(.tools label,select,[data-format]):hover{background:var(--soft)}
+#vnote .writer [data-format][aria-pressed=true],#vnote .writer [data-format][aria-pressed=true]:hover{background:var(--pine);color:var(--paper)}
+#vnote .writer [data-format=full]{margin-left:auto;font-size:20px}
+#vnote .writer :is([data-format=undo],[data-format=redo]){font-size:19px}
+#vnote .writer .tools label{position:relative;font-weight:600}
+#vnote .writer .tools input[type=color]{position:absolute;inset:0;padding:20px 5px 0;height:30px;border:none;background:none;cursor:pointer}
+#vnote .writer input[type=color]::-webkit-color-swatch{border:0}
+#vnote .writer .pop{position:fixed;z-index:50;padding:5px;background:var(--paper);border:1px solid var(--line);box-shadow:0 5px 22px #0002;border-radius:10px}
+#vnote .writer .pop:is(.slash,.cells){display:grid;max-height:260px;overflow:auto;min-width:156px}
+#vnote .writer .cells{grid-template-columns:1fr 1fr}
+#vnote .writer .slash button{justify-content:start;padding:5px 12px}
+#vnote .writer .contextBar{border-bottom:1px solid var(--line);padding:5px 12px;font-size:13px}
+#vnote .contextBar input{width:220px;accent-color:var(--pine)}
+#vnote .writer button:disabled{opacity:.42;cursor:default}
+#vnote .writerFoot{border-top:1px solid var(--line);padding:8px 14px;font-size:12px;color:var(--dim);justify-content:space-between}
+#vnote .writer [role=alert]:not(:empty){padding:2px 14px;font-size:13px}
+#vnote .writer .rich{outline:none;line-height:1.8;overflow-wrap:anywhere;white-space:break-spaces;font-variant-ligatures:none}
+#vnote .rich p{margin:0 0 .35em}
+#vnote .rich h1{font-size:1.7em;margin:12px 0}
+#vnote .rich h2{font-size:1.4em}
+#vnote .rich h3{font-size:1.16em}
+#vnote .rich ul[data-type=taskList]{padding:0;list-style:none}
+#vnote .rich li[data-type=taskItem]{display:flex;gap:8px}
+#vnote .rich li[data-type=taskItem]>label{display:flex;align-items:flex-start;padding-top:4px}
+#vnote .rich li[data-type=taskItem]>div{flex:1;min-width:0}
+#vnote .rich input[type=checkbox]{width:16px;height:16px}
+#vnote .writer .rich pre{white-space:pre;overflow-x:auto;overflow-wrap:normal;word-break:normal}
+#vnote .rich :not(pre)>code{padding:2px 5px;border-radius:4px;background:var(--soft);font:14px Consolas,monospace}
+#vnote .rich a{color:var(--work);text-decoration:underline}
+#vnote .rich mark{color:#181818}
+#vnote .rich pre code{font:inherit;background:transparent;color:inherit;padding:0}
+.hljs-keyword,.hljs-selector-tag,.hljs-literal{color:#ff94ac}
+.hljs-string,.hljs-attr,.hljs-regexp{color:#b0e59b}
+.hljs-title,.hljs-name,.hljs-type,.hljs-built_in{color:#8eceff}
+.hljs-number,.hljs-variable,.hljs-attribute{color:#f6cc84}
+.hljs-comment,.hljs-quote{color:#a7acb7;font-style:italic}
+#vnote .rich .selectedCell{background:color-mix(in srgb,var(--work) 18%,transparent)}
+#vnote .rich .ProseMirror-selectednode{outline:2px solid var(--work)}
+#vnote .rich img{cursor:zoom-in}
+#vnote .lightbox{padding:0;border:none;background:transparent;cursor:zoom-out}
+#vnote .lightbox img{display:block;max-width:92vw;max-height:90vh}
+#vnote .lightbox::backdrop{background:#111d}
+body:has(.focusNote){overflow:hidden}
+#vnote main form.focusNote{position:fixed;inset:0;z-index:30;max-width:none;margin:0;border:none;border-radius:0;padding:20px max(20px,calc((100vw - 1060px)/2));background:var(--paper);overflow:auto;grid-template-rows:auto 1fr auto;gap:10px}
+#vnote .focusNote>h2,#vnote .focusNote>.row:first-of-type{display:none}
+#vnote .focusNote .writer{display:flex;flex-direction:column;min-height:340px}
+#vnote .focusNote .pageBody{flex:1;min-height:150px}
+#vnote .focusNote .rich{height:100%;max-height:none;min-height:0;padding:24px 5%}
+#vnote .focusNote .file-list{max-height:90px;overflow:auto}
+
+/* 收藏状态同时使用实心形状和颜色，图标不与删除操作共用点击区域。 */
+#vnote .note-row button.note{grid-template-columns:auto minmax(0,1fr);align-items:center}
+#vnote .note-row .note>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vnote button.star-note{flex:0 0 32px;height:32px;padding:0;color:var(--dim)}
+#vnote label.star-field{display:flex;align-items:center;gap:7px;align-self:flex-end;padding:8px 10px;cursor:pointer;border-radius:8px}
+#vnote .star-field input{position:absolute;opacity:0;width:1px;height:1px}
+#vnote .star-field:focus-within{outline:2px solid var(--pine)}
+#vnote .star-field:hover,#vnote button.star-note:hover{background:var(--soft)}
+#vnote .favorites .head>.ico,#vnote .star-note[aria-pressed=true] .ico,#vnote .star-field input:checked+.ico{color:light-dark(#b57708,#ffc251);fill:light-dark(#ffbf38,#ffc251)}
+
+/* 专注模式覆盖普通页头，改在编辑器工具栏首位提供同一返回操作。 */
+#vnote button.editor-back{display:inline-flex;gap:5px;align-items:center;padding:6px 10px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:14px;white-space:nowrap}
+#vnote button.editor-back:hover{background:var(--soft)}
+#vnote button.editor-back:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+#vnote form:not(.focusNote) .tools .editor-back{display:none}
+#vnote .focusNote .tools .editor-back{margin-right:5px}
+
+/* 专注时隐藏被遮挡的普通页头按钮，避免键盘焦点落在背景中。 */
+#vnote main:has(.focusNote)>.row .editor-back{display:none}
+
+/* 日期旁保留任务摘要，右侧时钟使用等宽数字，避免每秒改变布局。 */
+#vnote .hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px}
+#vnote .hero .scene{pointer-events:none}
+#vnote .hero p{grid-column:1}
+#vnote .banner-clock{grid-column:2;grid-row:1/3;display:grid;justify-items:end;gap:5px;padding:9px 15px;border-radius:14px;background:color-mix(in srgb,var(--paper) 91%,transparent);box-shadow:0 1px 8px #00000008;backdrop-filter:blur(8px)}
+#vnote .banner-time{font:600 26px/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:1px;padding-right:4px}
+#vnote .holiday-trigger{font-size:13px;gap:7px;color:var(--work);padding:3px 5px}
+#vnote .holiday-trigger svg{width:15px;height:15px}
+@media(max-width:600px){#vnote .banner-clock{grid-column:1;grid-row:3;display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}#vnote .banner-time{font-size:19px}}
+dialog.holiday-calendar{width:min(560px,94vw);padding:20px;overflow:auto;max-height:94vh}
+.holiday-calendar header{gap:6px;margin-bottom:10px}
+.holiday-calendar header button{font-size:18px;line-height:1;width:32px;height:32px;padding:0}
+.holiday-calendar header [data-nav="0"]{width:auto;padding:0 11px;font-size:13px}
+.holiday-calendar .month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.month-grid>span{color:light-dark(#666,#aaa);font-size:12px}
+.month-grid button{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;border:1px solid transparent;padding:3px 0;min-height:clamp(42px,7vh,56px);line-height:1.35}
+.month-grid button small{font-size:11px;margin:0;color:inherit;opacity:.83}
+.month-grid button strong{font-size:15px;font-weight:550}
+.month-grid .day-off{background:light-dark(#fff1ef,#432423);color:light-dark(#b1332e,#ffb5ad)}
+.month-grid .on-duty{background:light-dark(#eef4ff,#202e45);color:light-dark(#2356a3,#a8caff)}
+.month-grid b{font-size:10px;position:absolute;top:2px;right:4px}
+.month-grid [aria-current=date]{border-color:currentColor}
+.month-grid button[aria-pressed=true]{background:light-dark(#191919,#ededed);color:light-dark(#fff,#151515)}
+.holiday-calendar .calendar-detail{border-top:1px solid light-dark(#ddd,#414141);margin-top:12px;padding-top:12px}
+.holiday-calendar .calendar-end{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.holiday-calendar .calendar-end button{white-space:nowrap}

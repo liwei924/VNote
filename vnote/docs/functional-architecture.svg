@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">VNote · 功能架构图</title><desc id="desc">以我的一天为主入口，分为每日待办、YT 晨报、日常记录、项目发版、账号与资料。底部说明跨日任务和晨报的联动。</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L11 6 0 12Z" fill="#8a98aa"/></marker></defs>
+<rect x="0" y="0" width="1440" height="960" rx="0" fill="#f7f9fc" stroke="none"/>
+
+<rect x="48" y="39" width="52" height="52" rx="13" fill="#17191d" stroke="none"/>
+
+<path d="M58 51L70 55 77 77 72 82Z" fill="white"/><path d="M72 82L82 55 92 51 81 78Z" fill="#b6bcc7"/>
+<text x="119" y="76" font-size="34" fill="#182231" font-weight="700" text-anchor="start">VNote</text>
+<text x="252" y="76" font-size="31" fill="#182231" font-weight="600" text-anchor="start">/  功能架构图</text>
+<text x="1390" y="74" font-size="21" fill="#526073" font-weight="600" text-anchor="end">02   /   02</text>
+
+<path d="M48 119H1392" stroke="#d9dfeb" stroke-width="1" fill="none"/>
+<rect x="470" y="151" width="500" height="88" rx="17" fill="#182231" stroke="none"/>
+<text x="720" y="188" font-size="27" fill="#fff" font-weight="700" text-anchor="middle">VNote  微记</text>
+<text x="720" y="218" font-size="17" fill="#dae2ef" font-weight="400" text-anchor="middle">我的一天  ·  按日期查看待办、晨报与记录</text>
+<path d="M720 239V272M176 272H1264" stroke="#8a98aa" stroke-width="2" fill="none"/>
+<path d="M176 272V308" stroke="#8a98aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="48" y="311" width="256" height="342" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<rect x="68" y="333" width="41" height="34" rx="9" fill="#235cc5" stroke="none"/>
+<text x="88" y="357" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">01</text>
+<text x="121" y="358" font-size="23" fill="#235cc5" font-weight="700" text-anchor="start">每日待办</text>
+<path d="M68 389h216" stroke="#d9dfeb" stroke-width="1" fill="none"/>
+<rect x="71" y="421" width="7" height="7" rx="3.5" fill="#235cc5" stroke="none"/>
+<text x="90" y="431" font-size="19" fill="#182231" font-weight="400" text-anchor="start">添加、编辑与删除</text>
+<rect x="71" y="467" width="7" height="7" rx="3.5" fill="#235cc5" stroke="none"/>
+<text x="90" y="477" font-size="19" fill="#182231" font-weight="400" text-anchor="start">高、中、低优先级</text>
+<rect x="71" y="513" width="7" height="7" rx="3.5" fill="#235cc5" stroke="none"/>
+<text x="90" y="523" font-size="19" fill="#182231" font-weight="400" text-anchor="start">分类与任务备注</text>
+<rect x="71" y="559" width="7" height="7" rx="3.5" fill="#235cc5" stroke="none"/>
+<text x="90" y="569" font-size="19" fill="#182231" font-weight="400" text-anchor="start">未完成自动转入</text>
+<rect x="71" y="605" width="7" height="7" rx="3.5" fill="#235cc5" stroke="none"/>
+<text x="90" y="615" font-size="19" fill="#182231" font-weight="400" text-anchor="start">勾选与完成日登记</text>
+<path d="M448 272V308" stroke="#8a98aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="320" y="311" width="256" height="342" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<rect x="340" y="333" width="41" height="34" rx="9" fill="#03755c" stroke="none"/>
+<text x="360" y="357" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">02</text>
+<text x="393" y="358" font-size="23" fill="#03755c" font-weight="700" text-anchor="start">YT 晨报</text>
+<path d="M340 389h216" stroke="#d9dfeb" stroke-width="1" fill="none"/>
+<rect x="343" y="421" width="7" height="7" rx="3.5" fill="#03755c" stroke="none"/>
+<text x="362" y="431" font-size="19" fill="#182231" font-weight="400" text-anchor="start">Y · 昨日完成</text>
+<rect x="343" y="467" width="7" height="7" rx="3.5" fill="#03755c" stroke="none"/>
+<text x="362" y="477" font-size="19" fill="#182231" font-weight="400" text-anchor="start">T · 今日计划</text>
+<rect x="343" y="513" width="7" height="7" rx="3.5" fill="#03755c" stroke="none"/>
+<text x="362" y="523" font-size="19" fill="#182231" font-weight="400" text-anchor="start">自动提取工作事项</text>
+<rect x="343" y="559" width="7" height="7" rx="3.5" fill="#03755c" stroke="none"/>
+<text x="362" y="569" font-size="19" fill="#182231" font-weight="400" text-anchor="start">编辑与保存快照</text>
+<rect x="343" y="605" width="7" height="7" rx="3.5" fill="#03755c" stroke="none"/>
+<text x="362" y="615" font-size="19" fill="#182231" font-weight="400" text-anchor="start">重新提取与复制</text>
+<path d="M720 272V308" stroke="#8a98aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="592" y="311" width="256" height="342" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<rect x="612" y="333" width="41" height="34" rx="9" fill="#7042be" stroke="none"/>
+<text x="632" y="357" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">03</text>
+<text x="665" y="358" font-size="23" fill="#7042be" font-weight="700" text-anchor="start">日常记录</text>
+<path d="M612 389h216" stroke="#d9dfeb" stroke-width="1" fill="none"/>
+<rect x="615" y="421" width="7" height="7" rx="3.5" fill="#7042be" stroke="none"/>
+<text x="634" y="431" font-size="19" fill="#182231" font-weight="400" text-anchor="start">工作、学习、生活</text>
+<rect x="615" y="467" width="7" height="7" rx="3.5" fill="#7042be" stroke="none"/>
+<text x="634" y="477" font-size="19" fill="#182231" font-weight="400" text-anchor="start">分类与日期回顾</text>
+<rect x="615" y="513" width="7" height="7" rx="3.5" fill="#7042be" stroke="none"/>
+<text x="634" y="523" font-size="19" fill="#182231" font-weight="400" text-anchor="start">富文本与列表</text>
+<rect x="615" y="559" width="7" height="7" rx="3.5" fill="#7042be" stroke="none"/>
+<text x="634" y="569" font-size="19" fill="#182231" font-weight="400" text-anchor="start">代码块、图片、表格</text>
+<rect x="615" y="605" width="7" height="7" rx="3.5" fill="#7042be" stroke="none"/>
+<text x="634" y="615" font-size="19" fill="#182231" font-weight="400" text-anchor="start">截图粘贴与图片压缩</text>
+<path d="M992 272V308" stroke="#8a98aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="864" y="311" width="256" height="342" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<rect x="884" y="333" width="41" height="34" rx="9" fill="#a4500a" stroke="none"/>
+<text x="904" y="357" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">04</text>
+<text x="937" y="358" font-size="23" fill="#a4500a" font-weight="700" text-anchor="start">项目发版</text>
+<path d="M884 389h216" stroke="#d9dfeb" stroke-width="1" fill="none"/>
+<rect x="887" y="421" width="7" height="7" rx="3.5" fill="#a4500a" stroke="none"/>
+<text x="906" y="431" font-size="19" fill="#182231" font-weight="400" text-anchor="start">项目与版本筛选</text>
+<rect x="887" y="467" width="7" height="7" rx="3.5" fill="#a4500a" stroke="none"/>
+<text x="906" y="477" font-size="19" fill="#182231" font-weight="400" text-anchor="start">模块和变更明细</text>
+<rect x="887" y="513" width="7" height="7" rx="3.5" fill="#a4500a" stroke="none"/>
+<text x="906" y="523" font-size="19" fill="#182231" font-weight="400" text-anchor="start">影响范围与注意事项</text>
+<rect x="887" y="559" width="7" height="7" rx="3.5" fill="#a4500a" stroke="none"/>
+<text x="906" y="569" font-size="19" fill="#182231" font-weight="400" text-anchor="start">发版标记与撤回</text>
+<rect x="887" y="605" width="7" height="7" rx="3.5" fill="#a4500a" stroke="none"/>
+<text x="906" y="615" font-size="19" fill="#182231" font-weight="400" text-anchor="start">日志生成与复制</text>
+<path d="M1264 272V308" stroke="#8a98aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="1136" y="311" width="256" height="342" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<rect x="1156" y="333" width="41" height="34" rx="9" fill="#086c8d" stroke="none"/>
+<text x="1176" y="357" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">05</text>
+<text x="1209" y="358" font-size="23" fill="#086c8d" font-weight="700" text-anchor="start">账号与资料</text>
+<path d="M1156 389h216" stroke="#d9dfeb" stroke-width="1" fill="none"/>
+<rect x="1159" y="421" width="7" height="7" rx="3.5" fill="#086c8d" stroke="none"/>
+<text x="1178" y="431" font-size="19" fill="#182231" font-weight="400" text-anchor="start">本机账号切换</text>
+<rect x="1159" y="467" width="7" height="7" rx="3.5" fill="#086c8d" stroke="none"/>
+<text x="1178" y="477" font-size="19" fill="#182231" font-weight="400" text-anchor="start">邮箱验证注册与登录</text>
+<rect x="1159" y="513" width="7" height="7" rx="3.5" fill="#086c8d" stroke="none"/>
+<text x="1178" y="523" font-size="19" fill="#182231" font-weight="400" text-anchor="start">头像上传与恢复</text>
+<rect x="1159" y="559" width="7" height="7" rx="3.5" fill="#086c8d" stroke="none"/>
+<text x="1178" y="569" font-size="19" fill="#182231" font-weight="400" text-anchor="start">资料导出与首次导入</text>
+<rect x="1159" y="605" width="7" height="7" rx="3.5" fill="#086c8d" stroke="none"/>
+<text x="1178" y="615" font-size="19" fill="#182231" font-weight="400" text-anchor="start">自动备份与冲突提示</text>
+<text x="48" y="718" font-size="25" fill="#182231" font-weight="700" text-anchor="start">待办与晨报如何联动</text>
+<rect x="48" y="747" width="288" height="111" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<text x="70" y="789" font-size="22" fill="#235cc5" font-weight="700" text-anchor="start">计划日</text>
+<text x="70" y="829" font-size="19" fill="#182231" font-weight="400" text-anchor="start">工作任务进入当天的 T</text>
+<path d="M346 802h42" stroke="#8a98aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="400" y="747" width="288" height="111" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<text x="422" y="789" font-size="22" fill="#a4500a" font-weight="700" text-anchor="start">跨日未完成</text>
+<text x="422" y="829" font-size="19" fill="#182231" font-weight="400" text-anchor="start">沿用原任务，保留备注</text>
+<path d="M698 802h42" stroke="#8a98aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="752" y="747" width="288" height="111" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<text x="774" y="789" font-size="22" fill="#03755c" font-weight="700" text-anchor="start">勾选完成</text>
+<text x="774" y="829" font-size="19" fill="#182231" font-weight="400" text-anchor="start">按当前查看日期登记</text>
+<path d="M1050 802h42" stroke="#8a98aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="1104" y="747" width="288" height="111" rx="18" fill="#fff" stroke="#d9dfeb"/>
+<text x="1126" y="789" font-size="22" fill="#7042be" font-weight="700" text-anchor="start">完成次日</text>
+<text x="1126" y="829" font-size="19" fill="#182231" font-weight="400" text-anchor="start">进入 Y，停止转入待办</text>
+<text x="48" y="910" font-size="19" fill="#526073" font-weight="400" text-anchor="start">晨报默认只汇总工作分类。保存快照后，后续任务变化不会改写已保存的晨报。</text>
+</svg>

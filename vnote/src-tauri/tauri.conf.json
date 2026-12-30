@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VNote",
+  "version": "1.2.2",
+  "identifier": "app.vnote.desktop",
+  "build": {
+    "frontendDist": [
+      "../index.html",
+      "../app.js",
+      "../calendar.js",
+      "../account.js",
+      "../profiles.js",
+      "../sync.js",
+      "../files.js",
+      "../workspace.js",
+      "../editor.js",
+      "../release.js",
+      "../vnote.css",
+      "../vnote.svg"
+    ]
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "VNote 微记",
+        "width": 1280,
+        "height": 850,
+        "minWidth": 900,
+        "minHeight": 640
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}

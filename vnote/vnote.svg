@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-label="VNote 微记">
+  <defs>
+    <linearGradient id="ink" x2=".85" y2="1">
+      <stop stop-color="#383838"/><stop offset=".6" stop-color="#141414"/><stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="0" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#999999"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" stroke="#777" stroke-width="1" fill="url(#ink)"/>
+  <path d="M18 32 48 42 68 92 58 101 40 93Z" fill="#777777"/>
+  <path d="M26 25 53 34Q57 35 58 39L76 87 60 102Z" fill="white"/>
+  <path d="M60 102 82 39Q83 36 87 34L110 25 84 91Q83 94 79 95Z" fill="url(#fold)"/>
+  <path d="M76 25 69 45 65 36 56 32Z" fill="#fff"/>
+</svg>

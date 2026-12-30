@@ -1,0 +1,107 @@
+name: vnote
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command: ["--max-allowed-packet=64M", "--default-time-zone=+00:00", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin"]
+    environment:
+      MYSQL_DATABASE: vnote
+      MYSQL_USER: vnote
+      MYSQL_PASSWORD: ${VNOTE_DB_PASSWORD:?Missing database password}
+      MYSQL_ROOT_PASSWORD: ${VNOTE_ROOT_PASSWORD:?Missing root password}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./baseline.sql:/docker-entrypoint-initdb.d/01-vnote.sql:ro
+      - ./02-business.sql:/docker-entrypoint-initdb.d/02-business.sql:ro
+      - ./03-domain.sql:/docker-entrypoint-initdb.d/03-domain.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -uvnote vnote -e 'SELECT revision FROM vn_snapshot LIMIT 0'"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 30s
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${VNOTE_REDIS_PASSWORD:?Missing Redis password}
+    command: ["sh","-ec","exec redis-server --save '' --requirepass \"$$REDISCLI_AUTH\""]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      retries: 20
+  files:
+    image: ${VNOTE_MINIO_IMAGE:-quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z}
+    restart: unless-stopped
+    command: ["server","/data"]
+    environment:
+      MINIO_ROOT_USER: vnote-admin
+      MINIO_ROOT_PASSWORD: ${VNOTE_MINIO_ROOT_PASSWORD:?Missing object store password}
+    volumes:
+      - object-data:/data
+  file-init:
+    image: ${VNOTE_MC_IMAGE:-quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z}
+    depends_on:
+      files:
+        condition: service_started
+    environment:
+      ADMIN_SECRET: ${VNOTE_MINIO_ROOT_PASSWORD:?Missing object store password}
+      APP_SECRET: ${VNOTE_OBJECT_PASSWORD:?Missing object client password}
+    entrypoint: ["/bin/sh","-ec"]
+    command:
+      - |
+        i=0
+        until mc alias set store http://files:9000 vnote-admin "$$ADMIN_SECRET" >/dev/null 2>&1; do
+          i=$$((i+1))
+          [ "$$i" -lt 60 ] || exit 1
+          sleep 2
+        done
+        mc mb --ignore-existing store/vnote
+        if ! mc admin user info store vnote-app >/dev/null 2>&1; then
+          mc admin user add store vnote-app "$$APP_SECRET" >/dev/null
+        fi
+        if ! mc admin user info store vnote-app | grep -q readwrite; then
+          mc admin policy attach store readwrite --user vnote-app
+        fi
+  app:
+    build:
+      context: ..
+      additional_contexts:
+        desktop: ../../vnote
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      file-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${VNOTE_PORT:-8160}:8160"
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_PROFILES_ACTIVE: mysql
+      VNOTE_DB_URL: "jdbc:mysql://db:3306/vnote?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&sslMode=REQUIRED"
+      VNOTE_DB_USER: vnote
+      VNOTE_REDIS_ENABLED: "true"
+      VNOTE_REDIS_HOST: redis
+      VNOTE_REDIS_PASSWORD: ${VNOTE_REDIS_PASSWORD:?Missing Redis password}
+      VNOTE_OBJECT_ENDPOINT: http://files:9000
+      VNOTE_OBJECT_USER: vnote-app
+      VNOTE_OBJECT_PASSWORD: ${VNOTE_OBJECT_PASSWORD:?Missing object client password}
+      VNOTE_DB_PASSWORD: ${VNOTE_DB_PASSWORD:?Missing database password}
+      VNOTE_SECURE: ${VNOTE_SECURE:-false}
+      VNOTE_SMTP_HOST: ${VNOTE_SMTP_HOST:-}
+      VNOTE_SMTP_PORT: ${VNOTE_SMTP_PORT:-587}
+      VNOTE_SMTP_USER: ${VNOTE_SMTP_USER:-}
+      VNOTE_SMTP_FROM: ${VNOTE_SMTP_FROM:-${VNOTE_SMTP_USER:-}}
+      VNOTE_SMTP_PASSWORD: ${VNOTE_SMTP_PASSWORD:-}
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8160; printf 'GET /api/session HTTP/1.1\\r\\nHost: localhost\\r\\nX-VNote: 1\\r\\nConnection: close\\r\\n\\r\\n' >&3; read -r status <&3; [[ $$status == *' 200 '* ]]"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 20s
+volumes:
+  mysql-data: {}
+  object-data: {}
